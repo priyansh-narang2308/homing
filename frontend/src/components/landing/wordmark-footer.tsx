@@ -20,14 +20,14 @@ export function FooterBar() {
       <div className="relative h-px w-full bg-cf-border">
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[min(70%,1100px)] -translate-x-1/2 -translate-y-1/2"
+          className="pointer-events-none absolute left-1/2 top-0 h-75 w-[min(70%,1100px)] -translate-x-1/2 -translate-y-1/2"
           style={{
             background:
               "radial-gradient(closest-side, rgb(240 227 222 / 0.12), transparent)",
           }}
         />
       </div>
-      <div className="relative mx-auto flex max-w-[1200px] items-center justify-between px-6 py-8 text-sm text-cf-fg-muted">
+      <div className="relative mx-auto flex max-w-300 items-center justify-between px-6 py-8 text-sm text-cf-fg-muted">
         <span>
           © {new Date().getFullYear()} Homing by{" "}
           <a
