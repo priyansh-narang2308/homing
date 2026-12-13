@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
-import { FileCode, Loader2, Sparkles, Wand2 } from 'lucide-react'
-import { toast } from 'sonner'
-import { Button } from '@/components/ui/button'
+import { useEffect, useState } from "react";
+import { FileCode, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -9,19 +9,19 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { useCreateTemplate, useUpdateTemplate } from '@/hooks/use-api'
-import type { EmailTemplate } from '@/lib/types'
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useCreateTemplate, useUpdateTemplate } from "@/hooks/use-api";
+import type { EmailTemplate } from "@/lib/types";
 
 const PRESETS = [
   {
-    name: 'Welcome Email',
-    slug: 'welcome-email',
-    description: 'Onboarding welcome email for newly registered accounts',
-    subject: 'Welcome to Homing, {{name}}! 🚀',
-    sampleVars: { name: 'Alex', login_url: 'https://app.homing.dev/dashboard' },
+    name: "Welcome Email",
+    slug: "welcome-email",
+    description: "Onboarding welcome email for newly registered accounts",
+    subject: "Welcome to Homing, {{name}}! 🚀",
+    sampleVars: { name: "Alex", login_url: "https://app.homing.dev/dashboard" },
     html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px; background-color: #ffffff; color: #151414; border-radius: 12px; border: 1px solid #e5e5e5;">
   <div style="margin-bottom: 24px;">
     <span style="font-weight: 700; font-size: 20px; color: #ff5e1f; letter-spacing: -0.5px;">homing</span>
@@ -41,11 +41,15 @@ const PRESETS = [
 </div>`,
   },
   {
-    name: 'Password Reset',
-    slug: 'password-reset',
-    description: 'Secure password reset link with expiration notice',
-    subject: 'Reset your password for {{app_name}}',
-    sampleVars: { app_name: 'Homing', reset_link: 'https://app.homing.dev/reset?token=xyz987', expires_in: '30 minutes' },
+    name: "Password Reset",
+    slug: "password-reset",
+    description: "Secure password reset link with expiration notice",
+    subject: "Reset your password for {{app_name}}",
+    sampleVars: {
+      app_name: "Homing",
+      reset_link: "https://app.homing.dev/reset?token=xyz987",
+      expires_in: "30 minutes",
+    },
     html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px; background-color: #ffffff; color: #151414; border-radius: 12px; border: 1px solid #e5e5e5;">
   <div style="margin-bottom: 24px;">
     <span style="font-weight: 700; font-size: 20px; color: #ff5e1f;">homing</span>
@@ -65,11 +69,16 @@ const PRESETS = [
 </div>`,
   },
   {
-    name: 'Order Confirmation',
-    slug: 'order-confirmation',
-    description: 'Transactional purchase receipt with order details',
-    subject: 'Order #{{order_id}} confirmed! 📦',
-    sampleVars: { customer_name: 'Jordan', order_id: 'HM-84920', total_amount: '$149.00', tracking_url: 'https://track.homing.dev/HM-84920' },
+    name: "Order Confirmation",
+    slug: "order-confirmation",
+    description: "Transactional purchase receipt with order details",
+    subject: "Order #{{order_id}} confirmed! 📦",
+    sampleVars: {
+      customer_name: "Jordan",
+      order_id: "HM-84920",
+      total_amount: "$149.00",
+      tracking_url: "https://track.homing.dev/HM-84920",
+    },
     html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 32px 24px; background-color: #ffffff; color: #151414; border-radius: 12px; border: 1px solid #e5e5e5;">
   <div style="margin-bottom: 24px;">
     <span style="font-weight: 700; font-size: 20px; color: #ff5e1f;">homing</span>
@@ -89,7 +98,7 @@ const PRESETS = [
   </div>
 </div>`,
   },
-]
+];
 
 export function TemplateEditorDialog({
   open,
@@ -97,48 +106,52 @@ export function TemplateEditorDialog({
   template,
   onSaved,
 }: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  template?: EmailTemplate | null
-  onSaved?: (tmpl: EmailTemplate) => void
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  template?: EmailTemplate | null;
+  onSaved?: (tmpl: EmailTemplate) => void;
 }) {
-  const isEditing = Boolean(template)
-  const createTemplate = useCreateTemplate()
-  const updateTemplate = useUpdateTemplate()
+  const isEditing = Boolean(template);
+  const createTemplate = useCreateTemplate();
+  const updateTemplate = useUpdateTemplate();
 
-  const [name, setName] = useState('')
-  const [slug, setSlug] = useState('')
-  const [description, setDescription] = useState('')
-  const [subject, setSubject] = useState('')
-  const [htmlContent, setHtmlContent] = useState('')
-  const [sampleVarsJson, setSampleVarsJson] = useState('{\n  "name": "Alex"\n}')
+  const [name, setName] = useState("");
+  const [slug, setSlug] = useState("");
+  const [description, setDescription] = useState("");
+  const [subject, setSubject] = useState("");
+  const [htmlContent, setHtmlContent] = useState("");
+  const [sampleVarsJson, setSampleVarsJson] = useState(
+    '{\n  "name": "Alex"\n}',
+  );
 
   useEffect(() => {
     if (template) {
-      setName(template.name)
-      setSlug(template.slug)
-      setDescription(template.description || '')
-      setSubject(template.subject)
-      setHtmlContent(template.html_content)
+      setName(template.name);
+      setSlug(template.slug);
+      setDescription(template.description || "");
+      setSubject(template.subject);
+      setHtmlContent(template.html_content);
       try {
-        setSampleVarsJson(JSON.stringify(JSON.parse(template.sample_vars), null, 2))
+        setSampleVarsJson(
+          JSON.stringify(JSON.parse(template.sample_vars), null, 2),
+        );
       } catch {
-        setSampleVarsJson(template.sample_vars || '{}')
+        setSampleVarsJson(template.sample_vars || "{}");
       }
     } else {
-      setName('')
-      setSlug('')
-      setDescription('')
-      setSubject('')
-      setHtmlContent('')
-      setSampleVarsJson('{\n  "name": "Alex"\n}')
+      setName("");
+      setSlug("");
+      setDescription("");
+      setSubject("");
+      setHtmlContent("");
+      setSampleVarsJson('{\n  "name": "Alex"\n}');
     }
-  }, [template, open])
+  }, [template, open]);
 
   function handleNameChange(val: string) {
-    setName(val)
+    setName(val);
     if (!isEditing && (!slug || slug === slugify(name))) {
-      setSlug(slugify(val))
+      setSlug(slugify(val));
     }
   }
 
@@ -146,34 +159,37 @@ export function TemplateEditorDialog({
     return text
       .toLowerCase()
       .trim()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/[\s_-]+/g, '-')
-      .replace(/^-+|-+$/g, '')
+      .replace(/[^\w\s-]/g, "")
+      .replace(/[\s_-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
   }
 
-  function applyPreset(preset: typeof PRESETS[0]) {
-    setName(preset.name)
-    setSlug(preset.slug)
-    setDescription(preset.description)
-    setSubject(preset.subject)
-    setHtmlContent(preset.html)
-    setSampleVarsJson(JSON.stringify(preset.sampleVars, null, 2))
-    toast.success(`Loaded "${preset.name}" preset template`)
+  function applyPreset(preset: (typeof PRESETS)[0]) {
+    setName(preset.name);
+    setSlug(preset.slug);
+    setDescription(preset.description);
+    setSubject(preset.subject);
+    setHtmlContent(preset.html);
+    setSampleVarsJson(JSON.stringify(preset.sampleVars, null, 2));
+    toast.success(`Loaded "${preset.name}" preset template`);
   }
 
   async function submit(e: React.FormEvent) {
-    e.preventDefault()
-    if (!name.trim()) return toast.error('Template name is required')
-    if (!slug.trim()) return toast.error('Template slug is required')
-    if (!subject.trim()) return toast.error('Email subject is required')
-    if (!htmlContent.trim()) return toast.error('HTML content is required')
+    e.preventDefault();
+    if (!name.trim()) return toast.error("Template name is required");
+    if (!slug.trim()) return toast.error("Template slug is required");
+    if (!subject.trim()) return toast.error("Email subject is required");
+    if (!htmlContent.trim()) return toast.error("HTML content is required");
 
-    let parsedVars: Record<string, unknown> = {}
+    let parsedVars: Record<string, unknown> = {};
     if (sampleVarsJson.trim()) {
       try {
-        parsedVars = JSON.parse(sampleVarsJson)
+        parsedVars = JSON.parse(sampleVarsJson);
       } catch (err) {
-        return toast.error('Sample variables must be valid JSON: ' + (err instanceof Error ? err.message : 'Invalid JSON'))
+        return toast.error(
+          "Sample variables must be valid JSON: " +
+            (err instanceof Error ? err.message : "Invalid JSON"),
+        );
       }
     }
 
@@ -187,10 +203,10 @@ export function TemplateEditorDialog({
           subject: subject.trim(),
           html_content: htmlContent.trim(),
           sample_vars: parsedVars,
-        })
-        toast.success('Template updated successfully')
-        onOpenChange(false)
-        onSaved?.(res)
+        });
+        toast.success("Template updated successfully");
+        onOpenChange(false);
+        onSaved?.(res);
       } else {
         const res = await createTemplate.mutateAsync({
           name: name.trim(),
@@ -199,17 +215,19 @@ export function TemplateEditorDialog({
           subject: subject.trim(),
           html_content: htmlContent.trim(),
           sample_vars: parsedVars,
-        })
-        toast.success('Template created successfully')
-        onOpenChange(false)
-        onSaved?.(res)
+        });
+        toast.success("Template created successfully");
+        onOpenChange(false);
+        onSaved?.(res);
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Failed to save template')
+      toast.error(
+        err instanceof Error ? err.message : "Failed to save template",
+      );
     }
   }
 
-  const isPending = createTemplate.isPending || updateTemplate.isPending
+  const isPending = createTemplate.isPending || updateTemplate.isPending;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -218,10 +236,11 @@ export function TemplateEditorDialog({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <FileCode className="size-5 text-cf-accent" />
-              {isEditing ? 'Edit Email Template' : 'Create Email Template'}
+              {isEditing ? "Edit Email Template" : "Create Email Template"}
             </DialogTitle>
             <DialogDescription>
-              Use <code className="font-mono text-cf-fg">{'{{variable}}'}</code> tags in the subject and HTML body for dynamic rendering.
+              Use <code className="font-mono text-cf-fg">{"{{variable}}"}</code>{" "}
+              tags in the subject and HTML body for dynamic rendering.
             </DialogDescription>
           </DialogHeader>
 
@@ -229,9 +248,11 @@ export function TemplateEditorDialog({
             <div className="flex flex-col gap-2 rounded-lg border border-cf-border bg-cf-bg p-3">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs font-medium text-cf-fg-strong">
-                  <Wand2 className="size-3.5 text-cf-accent" /> Starter Presets:
+                  Starter Presets:
                 </span>
-                <span className="text-[11px] text-cf-fg-muted">Click to populate layout</span>
+                <span className="text-[11px] text-cf-fg-muted">
+                  Click to populate layout
+                </span>
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
                 {PRESETS.map((p) => (
@@ -243,7 +264,6 @@ export function TemplateEditorDialog({
                     className="h-7 text-xs bg-cf-bg-raised hover:bg-cf-accent/10 hover:border-cf-accent/40"
                     onClick={() => applyPreset(p)}
                   >
-                    <Sparkles className="size-3 text-cf-accent mr-1" />
                     {p.name}
                   </Button>
                 ))}
@@ -289,7 +309,9 @@ export function TemplateEditorDialog({
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="tmpl-subject">Subject Line</Label>
-              <span className="text-[11px] font-mono text-cf-fg-muted">Supports {'{{variables}}'}</span>
+              <span className="text-[11px] font-mono text-cf-fg-muted">
+                Supports {"{{variables}}"}
+              </span>
             </div>
             <Input
               id="tmpl-subject"
@@ -303,7 +325,9 @@ export function TemplateEditorDialog({
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="tmpl-html">HTML Content</Label>
-              <span className="text-[11px] font-mono text-cf-fg-muted">Inline styled HTML recommended</span>
+              <span className="text-[11px] font-mono text-cf-fg-muted">
+                Inline styled HTML recommended
+              </span>
             </div>
             <textarea
               id="tmpl-html"
@@ -319,7 +343,9 @@ export function TemplateEditorDialog({
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="tmpl-vars">Sample Preview Variables (JSON)</Label>
-              <span className="text-[11px] font-mono text-cf-fg-muted">Used for test sending and preview</span>
+              <span className="text-[11px] font-mono text-cf-fg-muted">
+                Used for test sending and preview
+              </span>
             </div>
             <textarea
               id="tmpl-vars"
@@ -331,15 +357,25 @@ export function TemplateEditorDialog({
           </div>
 
           <DialogFooter className="gap-2 sm:gap-0">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+            >
               Cancel
             </Button>
             <Button type="submit" disabled={isPending}>
-              {isPending ? <Loader2 className="animate-spin" /> : isEditing ? 'Save Changes' : 'Create Template'}
+              {isPending ? (
+                <Loader2 className="animate-spin" />
+              ) : isEditing ? (
+                "Save Changes"
+              ) : (
+                "Create Template"
+              )}
             </Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

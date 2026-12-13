@@ -92,7 +92,7 @@ export function DashboardLayout() {
                 rel="noreferrer"
                 className="flex items-center gap-2 text-xs text-cf-fg-muted transition-colors hover:text-cf-fg-strong"
               >
-                <ExternalLink className="size-3.5" /> Mailpit inbox
+                <ExternalLink className="size-3.5" /> Homing inbox
               </a>
             </div>
           )}
