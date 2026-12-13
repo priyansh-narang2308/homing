@@ -1,10 +1,13 @@
 import { AuthLayout } from '@/components/auth/auth-layout'
 import { AuthForm } from '@/components/auth/auth-form'
 
-export function LoginPage() {
+export function LoginPage({ initialMode = 'signin' }: { initialMode?: 'signin' | 'signup' }) {
   return (
-    <AuthLayout title="Log in to Homing" subtitle="New here? Your account is created the first time you sign in.">
-      <AuthForm />
+    <AuthLayout
+      title={initialMode === 'signup' ? 'Create your Homing account' : 'Log in to Homing'}
+      subtitle="Sign in or create an account with email and password or Google."
+    >
+      <AuthForm initialMode={initialMode} />
     </AuthLayout>
   )
 }

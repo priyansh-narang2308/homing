@@ -19,7 +19,8 @@ export const router = createBrowserRouter([
       {
         element: <RedirectIfSignedIn />,
         children: [
-          { path: '/login', element: <LoginPage /> },
+          { path: '/login', element: <LoginPage initialMode="signin" /> },
+          { path: '/signup', element: <LoginPage initialMode="signup" /> },
         ],
       },
       {
@@ -39,7 +40,6 @@ export const router = createBrowserRouter([
         ],
       },
       { path: '/onboarding', element: <Navigate to="/dashboard" replace /> },
-      { path: '/signup', element: <Navigate to="/login" replace /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
